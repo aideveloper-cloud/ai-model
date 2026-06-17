@@ -1,0 +1,66 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "KGF AI Analysis Output",
+  "description": "สัญญา output ของ AI Custom (W7 Data Analysis). ทุกผลลัพธ์ต้องผ่าน schema นี้ก่อนส่งต่อ Human-in-the-Loop.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "kgf_business_unit",
+    "kgf_ai_confidence",
+    "status",
+    "summary",
+    "findings",
+    "sources"
+  ],
+  "properties": {
+    "kgf_business_unit": {
+      "description": "Business Unit ที่บทวิเคราะห์นี้อ้างถึง (บังคับทุกครั้ง)",
+      "type": "string",
+      "enum": ["BU1", "BU2", "BU3", "BU4", "BU5", "GROUP", "UNKNOWN"]
+    },
+    "kgf_ai_confidence": {
+      "description": "ค่าความมั่นใจของโมเดลต่อผลลัพธ์ 0.0–1.0 (กัน hallucination)",
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "status": {
+      "description": "ok = ตอบได้, insufficient_context = ข้อมูลไม่พอ (ห้ามเดา), needs_review = ต่ำกว่า threshold",
+      "type": "string",
+      "enum": ["ok", "insufficient_context", "needs_review"]
+    },
+    "summary": {
+      "description": "บทสรุปผู้บริหารแบบสั้น (ภาษาไทย)",
+      "type": "string",
+      "minLength": 1
+    },
+    "findings": {
+      "description": "ประเด็นวิเคราะห์รายข้อ พร้อมตัวเลขอ้างอิงและที่มา",
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["point", "evidence", "confidence"],
+        "properties": {
+          "point": { "type": "string" },
+          "metric": { "type": ["number", "string", "null"] },
+          "evidence": {
+            "description": "อ้างถึง sku_code หรือ field ที่ใช้ — ห้ามอ้างข้อมูลที่ไม่มีใน sources",
+            "type": "string"
+          },
+          "confidence": { "type": "number", "minimum": 0, "maximum": 1 }
+        }
+      }
+    },
+    "sources": {
+      "description": "รายการ sku_code หรือเอกสารที่ถูกใช้เป็นบริบทจริง (RAG provenance)",
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "caveats": {
+      "description": "ข้อจำกัด/สมมุติฐานที่โมเดลใช้",
+      "type": "array",
+      "items": { "type": "string" }
+    }
+  }
+}

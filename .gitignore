@@ -1,0 +1,17 @@
+# secrets / config
+.env
+
+# data จริงของ KGF — ห้าม commit (Data Governance)
+data/raw/*
+!data/raw/.gitkeep
+data/logs/
+
+# python
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# os
+Thumbs.db
+.DS_Store

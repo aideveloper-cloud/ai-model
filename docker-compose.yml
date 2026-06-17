@@ -1,0 +1,21 @@
+services:
+  vectordb:
+    image: pgvector/pgvector:pg16
+    container_name: kgf_ai_vectordb
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${PG_DB:-kgf_ai}
+      POSTGRES_USER: ${PG_USER:-kgf}
+      POSTGRES_PASSWORD: ${PG_PASSWORD:-change_me_in_prod}
+    ports:
+      - "5432:5432"
+    volumes:
+      - kgf_ai_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${PG_USER:-kgf} -d ${PG_DB:-kgf_ai}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  kgf_ai_pgdata:

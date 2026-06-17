@@ -1,0 +1,21 @@
+# KGF AI Custom — Data Analysis Engine (Local LLM)
+# Python 3.10+
+
+# Local LLM + embeddings (Ollama HTTP API — เรียกตรงผ่าน httpx)
+httpx>=0.27.0
+
+# Vector DB
+psycopg[binary]>=3.2.0
+pgvector>=0.3.0
+
+# Data handling
+pandas>=2.2.0
+python-dotenv>=1.0.0
+
+# Validation / guardrails
+jsonschema>=4.22.0
+
+# W5 service (n8n เรียกผ่าน HTTP)
+fastapi>=0.115.0
+uvicorn[standard]>=0.30.0
+pydantic>=2.7.0
